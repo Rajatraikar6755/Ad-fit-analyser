@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #fbfaf7;
+  }
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+  }
+  ::selection {
+    @apply bg-signal/20;
+  }
+  *:focus-visible {
+    outline: 2px solid theme("colors.signal.DEFAULT");
+    outline-offset: 2px;
+  }
+}
+
+/* The signature device: a "seam" divider between an ad signal and a page
+   signal. Intact (solid) when they line up, visibly torn (dashed + gap)
+   the worse the mismatch — the seam width scales with severity via
+   inline style set from React, this file just defines the two states. */
+.seam {
+  position: relative;
+  width: 2px;
+  align-self: stretch;
+  background: repeating-linear-gradient(
+    to bottom,
+    theme("colors.wire") 0px,
+    theme("colors.wire") 6px,
+    transparent 6px,
+    transparent 10px
+  );
+}
+.seam[data-severity="none"] {
+  background: theme("colors.signal.DEFAULT");
+  width: 2px;
+}
+.seam[data-severity="minor"] {
+  background: repeating-linear-gradient(
+    to bottom,
+    theme("colors.caution.DEFAULT") 0px,
+    theme("colors.caution.DEFAULT") 8px,
+    transparent 8px,
+    transparent 12px
+  );
+}
+.seam[data-severity="moderate"] {
+  width: 6px;
+  background: repeating-linear-gradient(
+    to bottom,
+    theme("colors.caution.DEFAULT") 0px,
+    theme("colors.caution.DEFAULT") 4px,
+    transparent 4px,
+    transparent 10px
+  );
+}
+.seam[data-severity="critical"] {
+  width: 10px;
+  background: repeating-linear-gradient(
+    to bottom,
+    theme("colors.alarm.DEFAULT") 0px,
+    theme("colors.alarm.DEFAULT") 3px,
+    transparent 3px,
+    transparent 7px
+  );
+}
